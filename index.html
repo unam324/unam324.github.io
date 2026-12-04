@@ -1,0 +1,1215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>妙佳电影院_私人影院观影指南_妙佳电影院企业官网</title>
+<meta name="description" content="妙佳电影院官方网站，专注私人影院与特色观影空间的品牌运营，为影迷提供高清放映、原创影评、观影攻略与创作者社区内容。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316181f'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23e8b64c' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23e8b64c'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#101218;
+  --bg2:#161922;
+  --card:#1c202b;
+  --card2:#222735;
+  --line:#2c3242;
+  --text:#e9ecf3;
+  --muted:#9aa3b5;
+  --acc:#e8b64c;
+  --acc2:#5ad1c0;
+  --hot:#ff6b7a;
+  --radius:14px;
+  --head-h:96px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 14px)}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:inherit}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+
+/* ---------- S1 公告条 + 页头 ---------- */
+.stick{position:sticky;top:0;z-index:80}
+.notice{
+  background:linear-gradient(90deg,#2a2210,#3a2c12 55%,#251f10);
+  border-bottom:1px solid #4b3a17;
+  font-size:13.5px;color:#f2dfae;
+}
+.notice .wrap{display:flex;align-items:center;gap:12px;min-height:38px;padding:6px 0}
+.notice .tag{
+  flex:0 0 auto;background:var(--acc);color:#1a1508;font-weight:700;
+  font-size:11.5px;padding:2px 8px;border-radius:4px;letter-spacing:.06em;
+}
+.notice p{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.notice a{color:#f7d98c;border-bottom:1px dashed #a3803a;padding-bottom:1px}
+.notice a:hover{color:#ffe9b0}
+.notice .ntime{color:#b09a6a;font-size:12px}
+header.site{
+  background:rgba(16,18,24,.96);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+header.site .wrap{display:flex;align-items:center;gap:22px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.04em;flex:0 0 auto}
+.brand .mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#ffe3a3,#e8b64c 60%,#a97c1c);
+  color:#1a1508;font-size:17px;font-weight:900;
+}
+.brand small{display:block;font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:.18em}
+nav.main{flex:1 1 auto;min-width:0}
+nav.main ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap}
+nav.main a{
+  display:inline-block;padding:7px 12px;border-radius:8px;font-size:14.5px;color:#c8cfdd;
+}
+nav.main a:hover{background:var(--card2);color:#fff}
+.hd-tools{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.search{position:relative;display:flex;align-items:center}
+.search input{
+  width:186px;background:var(--card);border:1px solid var(--line);color:var(--text);
+  border-radius:999px;padding:8px 36px 8px 14px;font-size:13.5px;outline:none;transition:.2s;
+}
+.search input:focus{border-color:var(--acc);width:220px}
+.search button{
+  position:absolute;right:6px;width:26px;height:26px;border-radius:50%;
+  color:var(--muted);display:grid;place-items:center;font-size:14px;
+}
+.search button:hover{color:var(--acc)}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:999px;
+  font-size:14px;font-weight:600;border:1px solid transparent;transition:.18s;white-space:nowrap;
+}
+.btn-acc{background:var(--acc);color:#1a1508}
+.btn-acc:hover{background:#f6c95f;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);color:#dbe1ec;background:var(--card)}
+.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}
+.burger{display:none;width:38px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--card);place-items:center}
+.burger span{display:block;width:17px;height:2px;background:#dce2ee;margin:2.5px 0;border-radius:2px}
+.searchTip{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--card2);
+  border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12.5px;color:var(--muted);
+  display:none;z-index:90;box-shadow:0 12px 28px rgba(0,0,0,.45);
+}
+.searchTip.on{display:block}
+
+/* ---------- S2 首屏：居中大标题 + 宽幅主视觉 ---------- */
+.hero{padding:52px 0 20px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:-160px 0 auto;height:420px;
+  background:radial-gradient(60% 100% at 50% 0%,rgba(232,182,76,.16),transparent 70%);
+  pointer-events:none;
+}
+.hero-top{text-align:center;max-width:900px;margin:0 auto;position:relative}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.16em;
+  color:#e5c98e;border:1px solid #4a3d1c;background:#211c10;padding:5px 14px;border-radius:999px;
+}
+.hero h1{
+  font-size:clamp(30px,5.2vw,54px);line-height:1.18;margin:18px 0 14px;letter-spacing:.02em;
+  font-weight:900;background:linear-gradient(180deg,#fff 20%,#cfd6e4);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .lead{font-size:16px;color:#b9c2d3;max-width:760px;margin:0 auto}
+.hero .lead b{color:var(--acc);font-weight:700}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0 6px}
+.stage{
+  position:relative;margin:34px auto 0;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line);background:#0b0d13;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.9);
+}
+.stage img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
+.stage .caption{
+  position:absolute;left:18px;bottom:16px;right:18px;display:flex;gap:12px;align-items:flex-end;
+  justify-content:space-between;flex-wrap:wrap;background:linear-gradient(0deg,rgba(5,6,10,.82),rgba(5,6,10,0));
+  padding:44px 6px 2px;border-radius:12px;
+}
+.stage .caption h2{
+  font-size:clamp(16px,2.4vw,24px);font-weight:800;color:#fff;
+  border:none;padding:0;margin:0;
+}
+.stage .caption p{font-size:13px;color:#c5cde0}
+.stage .play{
+  width:58px;height:58px;border-radius:50%;background:rgba(232,182,76,.94);color:#1a1508;
+  display:grid;place-items:center;font-size:20px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 12px rgba(232,182,76,.14);transition:.2s;
+}
+.stage .play:hover{transform:translate(-50%,-50%) scale(1.06)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 0}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;
+}
+.stat b{display:block;font-size:clamp(22px,3vw,30px);color:var(--acc);letter-spacing:.02em;line-height:1.2}
+.stat span{font-size:13px;color:var(--muted)}
+.intro{
+  margin-top:18px;background:linear-gradient(180deg,var(--bg2),var(--card));
+  border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;
+}
+.intro h3{font-size:15.5px;color:var(--acc);margin-bottom:8px;letter-spacing:.04em}
+.intro p{font-size:14.5px;color:#bcc5d6}
+
+/* ---------- 通用 section 头部 ---------- */
+section{padding:54px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.sec-head h2{
+  font-size:clamp(21px,3vw,29px);font-weight:900;letter-spacing:.02em;position:relative;padding-left:16px;
+}
+.sec-head h2::before{
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:3px;
+  background:linear-gradient(180deg,var(--acc),#a9791a);
+}
+.sec-head p{font-size:13.5px;color:var(--muted);max-width:560px}
+
+/* ---------- S3 焦点内容 + 视频列表（一幅大图 + 文字列表） ---------- */
+.focus-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+.focus-main{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.focus-main img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.focus-main .fx{padding:18px 20px 20px}
+.fx .tagline{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.chip{
+  font-size:11.5px;padding:2.5px 9px;border-radius:999px;border:1px solid var(--line);
+  color:#aeb8ca;background:#1a1e29;
+}
+.chip.gold{border-color:#5a4718;color:#e8c479;background:#221c0e}
+.chip.teal{border-color:#1f4d47;color:#7added;background:#12211f}
+.fx h3{font-size:19px;line-height:1.45;margin-bottom:8px}
+.fx p{font-size:14px;color:#b3bccd}
+.fx .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.act{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line);background:#1a1e29;font-size:13px;color:#c3cbda;transition:.16s;
+}
+.act:hover{border-color:var(--acc);color:var(--acc)}
+.act.on{background:#3a2e0f;border-color:#6b531f;color:#f0cb74}
+.act.on.fav{background:#3a1420;border-color:#6b1f30;color:#ff8b9b}
+.vlist{list-style:none;display:flex;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.vlist li{padding:15px 18px;border-bottom:1px solid var(--line);transition:.16s}
+.vlist li:last-child{border-bottom:none}
+.vlist li:hover{background:#20242f}
+.vlist .idx{
+  display:inline-block;font-size:12px;font-weight:800;color:var(--acc);
+  width:22px;margin-right:6px;
+}
+.vlist h4{display:inline;font-size:15px;font-weight:700;line-height:1.5}
+.vlist p{font-size:13px;color:#9aa4b7;margin:5px 0 7px 28px}
+.vlist .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-left:28px;font-size:12px;color:var(--muted)}
+.vlist .row .mini{padding:3px 9px;font-size:12px}
+
+/* ---------- S4 品牌故事（图文交替单列） ---------- */
+.story{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.story .rows{display:flex;flex-direction:column;gap:34px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center}
+.srow:nth-child(even) .stxt{order:2}
+.srow img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.stxt h3{font-size:20px;margin-bottom:10px;color:#fff}
+.stxt h3 span{color:var(--acc)}
+.stxt p{font-size:14.5px;color:#b4bdcf;margin-bottom:10px}
+.stxt ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.stxt li{font-size:13.5px;color:#9fa9bd;padding-left:18px;position:relative}
+.stxt li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--acc);transform:rotate(45deg)}
+
+/* ---------- 关键词深度解析 ---------- */
+.deep{background:linear-gradient(180deg,#12141b,#171b24)}
+.deep .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.deep article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.deep h3{font-size:16.5px;color:var(--acc);margin-bottom:9px}
+.deep p{font-size:14px;color:#b6bfd0;margin-bottom:10px}
+.deep .note{
+  margin-top:24px;border-left:3px solid var(--acc);background:#1b1f29;border-radius:0 12px 12px 0;
+  padding:14px 18px;font-size:13.5px;color:#a9b3c6;
+}
+
+/* ---------- S5 作者矩阵（单行作者名录） ---------- */
+.authors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.author{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;
+  display:flex;flex-direction:column;gap:10px;transition:.18s;
+}
+.author:hover{transform:translateY(-3px);border-color:#3d465c;box-shadow:0 18px 34px -22px rgba(0,0,0,.9)}
+.author .top{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:52px;height:52px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  font-weight:800;font-size:19px;color:#14161d;letter-spacing:.02em;
+}
+.author .top b{display:block;font-size:15.5px}
+.author .top span{font-size:12px;color:var(--muted)}
+.author .field{font-size:12.5px;color:#8fd8cd}
+.author p{font-size:13px;color:#a6b0c3}
+.author .nums{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin-top:auto}
+.author .nums b{color:#e6ebf5;font-weight:700}
+.author .more{align-self:flex-start;font-size:12.5px;color:var(--acc);border-bottom:1px dashed #6a5320;padding-bottom:1px}
+
+/* ---------- S6 图文索引（杂志式错落） ---------- */
+.index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ix{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ix img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.ix .bd{padding:15px 16px 17px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ix h3{font-size:15.5px;line-height:1.5}
+.ix p{font-size:13px;color:#a4aec1}
+.ix .foot{margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.ix.wide{grid-column:span 2}
+.ix.wide{flex-direction:row}
+.ix.wide img{width:46%;aspect-ratio:auto;height:100%;min-height:190px}
+.ix.wide .bd{padding:18px}
+
+/* ---------- M14 数据榜单 ---------- */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.bcard h3{font-size:15.5px;display:flex;align-items:center;gap:8px;margin-bottom:12px;color:#eef2f9}
+.bcard h3 em{font-style:normal;font-size:11px;color:#1a1508;background:var(--acc);padding:1.5px 7px;border-radius:5px;font-weight:800}
+.rank{list-style:none;display:flex;flex-direction:column;gap:9px}
+.rank li{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.rank .n{
+  width:20px;height:20px;border-radius:6px;background:#2a3040;color:#c3cbdb;font-size:11.5px;
+  display:grid;place-items:center;font-weight:800;flex:0 0 auto;
+}
+.rank li:nth-child(1) .n{background:var(--acc);color:#1a1508}
+.rank li:nth-child(2) .n{background:#8f9bb3;color:#14161d}
+.rank li:nth-child(3) .n{background:#7a5a2b;color:#fff2d6}
+.rank span.t{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank span.v{color:var(--acc2);font-size:12.5px;flex:0 0 auto}
+
+/* ---------- M8 评价（引用摘录） ---------- */
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.quote{
+  background:linear-gradient(160deg,#1e222d,#181b24);border:1px solid var(--line);border-radius:16px;
+  padding:20px 22px;position:relative;
+}
+.quote::before{
+  content:"“";position:absolute;right:16px;top:2px;font-size:52px;color:#313a4e;line-height:1;font-family:Georgia,serif;
+}
+.quote p{font-size:14px;color:#c2cadb;position:relative;z-index:1}
+.quote .who{display:flex;align-items:center;gap:9px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.quote .who .dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#14161d}
+
+/* ---------- S7 辅助：FAQ / 动态 / 合作 ---------- */
+.aux{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+details{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:10px;
+}
+details[open]{border-color:#4a3d1c;background:#1e2130}
+summary{
+  cursor:pointer;font-size:14.5px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:19px;font-weight:400;line-height:1}
+details[open] summary::after{content:"–"}
+details p{font-size:13.5px;color:#a9b3c6;margin-top:9px}
+.news{list-style:none;display:flex;flex-direction:column;gap:12px}
+.news li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+.news time{font-size:11.5px;color:var(--acc);letter-spacing:.05em}
+.news b{display:block;font-size:14px;margin:3px 0 3px}
+.news p{font-size:12.5px;color:#9ba5b8}
+.partners{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.partners span{
+  font-size:12.5px;color:#aab4c6;border:1px dashed var(--line);border-radius:999px;padding:6px 14px;background:#181c25;
+}
+
+/* ---------- 投稿 CTA ---------- */
+.cta{
+  margin:0 0 0;background:linear-gradient(115deg,#241d0d,#1d212c 55%,#12211f);
+  border:1px solid #3f3620;border-radius:20px;padding:30px 28px;display:flex;gap:22px;
+  align-items:center;justify-content:space-between;flex-wrap:wrap;
+}
+.cta h2{font-size:clamp(19px,2.7vw,25px);margin-bottom:6px;border:none;padding:0}
+.cta h2::before{display:none}
+.cta p{font-size:14px;color:#b9c1d0;max-width:620px}
+.cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- 页脚 ---------- */
+footer.site{background:#0b0d12;border-top:1px solid var(--line);padding:44px 0 26px;margin-top:12px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer .brand{margin-bottom:12px}
+footer p{font-size:13px;color:#8c95a8}
+.fcol h4{font-size:13.5px;color:#e5eaf3;margin-bottom:11px;letter-spacing:.04em}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.fcol a{font-size:13px;color:#8c95a8}
+.fcol a:hover{color:var(--acc)}
+.copy{
+  margin-top:30px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:12px;
+  flex-wrap:wrap;justify-content:space-between;font-size:12.5px;color:#6f788b;
+}
+
+/* ---------- 弹层 / toast ---------- */
+.modal{
+  position:fixed;inset:0;background:rgba(6,8,12,.72);display:none;place-items:center;z-index:200;padding:20px;
+}
+.modal.on{display:grid}
+.modal .box{
+  width:min(520px,100%);background:var(--card2);border:1px solid var(--line);border-radius:18px;
+  padding:24px;box-shadow:0 30px 80px -20px #000;max-height:86vh;overflow:auto;
+}
+.modal h3{font-size:18px;margin-bottom:10px}
+.modal p{font-size:13.5px;color:#a8b2c5;margin-bottom:14px}
+.modal textarea,.modal input[type=text]{
+  width:100%;background:#151821;border:1px solid var(--line);border-radius:10px;color:var(--text);
+  padding:10px 12px;font-size:13.5px;outline:none;margin-bottom:12px;resize:vertical;
+}
+.modal textarea:focus,.modal input[type=text]:focus{border-color:var(--acc)}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);z-index:300;
+  background:#f3d489;color:#1a1508;font-size:13.5px;font-weight:700;padding:10px 20px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.24s;box-shadow:0 14px 34px -12px rgba(0,0,0,.7);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;z-index:150;
+  background:var(--acc);color:#1a1508;font-size:17px;font-weight:900;display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:.24s;box-shadow:0 12px 26px -10px rgba(232,182,76,.7);
+}
+#toTop.on{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px)}
+
+@media (max-width:960px){
+  :root{--head-h:92px}
+  nav.main{display:none}
+  nav.main.open{
+    display:block;position:absolute;left:0;right:0;top:100%;background:var(--bg2);
+    border-bottom:1px solid var(--line);padding:10px 20px 16px;box-shadow:0 22px 40px -18px #000;
+  }
+  nav.main.open ul{flex-direction:column;gap:2px}
+  nav.main.open a{display:block;padding:10px 12px}
+  header.site .wrap{position:relative;flex-wrap:nowrap}
+  .burger{display:grid}
+  .search input{width:130px}
+  .search input:focus{width:150px}
+  .hd-tools .btn-acc{display:none}
+  .focus-grid,.aux,.srow,.fgrid{grid-template-columns:minmax(0,1fr)}
+  .srow:nth-child(even) .stxt{order:0}
+  .index-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ix.wide{grid-column:span 2;flex-direction:column}
+  .ix.wide img{width:100%;min-height:0;aspect-ratio:16/9}
+  .fgrid{gap:22px}
+}
+@media (max-width:620px){
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .index-grid{grid-template-columns:minmax(0,1fr)}
+  .ix.wide{grid-column:span 1}
+  .notice .wrap{flex-wrap:wrap;gap:6px}
+  .stage img{aspect-ratio:16/10}
+  .search{display:none}
+  section{padding:40px 0}
+  .hero{padding-top:34px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- S1 公告条 + 页头（一同吸顶） -->
+<div class="stick">
+  <div class="notice">
+    <div class="wrap">
+      <span class="tag">官方发布</span>
+      <p>
+        <span>「冬季影单企划」新增 12 部高清修复片源，妙佳影院会员可提前 48 小时预约。</span>
+        <span class="ntime">2026-11-28 更新</span>
+      </p>
+      <a href="#news">查看全部更新 →</a>
+    </div>
+  </div>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="#top">
+        <span class="mark">妙</span>
+        <span>妙佳电影院<small>MIAOJIA CINEMA</small></span>
+      </a>
+      <nav class="main" id="mainNav">
+        <ul>
+          <li><a href="#focus">焦点内容</a></li>
+          <li><a href="#story">品牌故事</a></li>
+          <li><a href="#deep">观影解析</a></li>
+          <li><a href="#authors">创作者</a></li>
+          <li><a href="#index">图文索引</a></li>
+          <li><a href="#board">口碑榜单</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </nav>
+      <div class="hd-tools">
+        <div class="search">
+          <input id="searchInput" type="text" placeholder="搜索片单 / 影评" aria-label="站内搜索">
+          <button id="searchBtn" aria-label="搜索">⌕</button>
+          <div class="searchTip" id="searchTip"></div>
+        </div>
+        <button class="btn btn-acc" data-open="submit">投稿 / 报名</button>
+        <button class="burger" id="burger" aria-label="展开导航"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- S2 首屏：居中大标题 + 宽幅主视觉 -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="kicker">妙佳电影院 · 企业官方网站</span>
+      <h1>妙佳电影院</h1>
+      <p class="lead">
+        作为深耕私人影院与特色放映空间多年的<b>视频品牌</b>，妙佳电影院以原创影评、观影攻略与创作者社区为核心，
+        为影迷搭建一个高清、专业、值得信赖的内容生态。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-acc" href="#focus">浏览本周焦点</a>
+        <a class="btn btn-ghost" href="#story">了解品牌</a>
+        <button class="btn btn-ghost" data-open="submit">上传作品</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1260 540'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23141a2b'/%3E%3Cstop offset='0.55' stop-color='%23241d10'/%3E%3Cstop offset='1' stop-color='%230c0f18'/%3E%3C/linearGradient%3E%3CradialGradient id='s1' cx='0.5' cy='0.62' r='0.42'%3E%3Cstop offset='0' stop-color='%23e8b64c' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%23e8b64c' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1260' height='540' fill='url(%23g1)'/%3E%3Crect y='360' width='1260' height='180' fill='%23090b11' opacity='0.75'/%3E%3Ccircle cx='630' cy='330' r='300' fill='url(%23s1)'/%3E%3Cg fill='none' stroke='%23e8b64c' stroke-width='3' opacity='0.9'%3E%3Ccircle cx='630' cy='300' r='118'/%3E%3Ccircle cx='630' cy='300' r='92'/%3E%3C/g%3E%3Cg fill='%23e8b64c'%3E%3Ccircle cx='630' cy='300' r='16'/%3E%3C/g%3E%3Cg stroke='%23384055' stroke-width='2'%3E%3Cpath d='M0 470 H1260'/%3E%3Cpath d='M0 90 H1260'/%3E%3C/g%3E%3Cg fill='%232e3648'%3E%3Crect x='90' y='140' width='150' height='220' rx='12'/%3E%3Crect x='1020' y='140' width='150' height='220' rx='12'/%3E%3C/g%3E%3Cg fill='%235a4a22'%3E%3Crect x='110' y='160' width='110' height='12' rx='6'/%3E%3Crect x='1040' y='160' width='110' height='12' rx='6'/%3E%3C/g%3E%3Cg fill='%23f0d99a' opacity='0.85'%3E%3Crect x='470' y='470' width='320' height='8' rx='4'/%3E%3C/g%3E%3C/svg%3E" alt="妙佳电影院大厅巨幕放映主视觉，暖金色光圈环绕中央银幕">
+      <button class="play" data-open="submit" aria-label="预约观影">▶</button>
+      <div class="caption">
+        <div>
+          <h2>本周主推 · 冬日修复影展「旧时光的四道光」</h2>
+          <p>4 部高清修复经典 + 2 场映后对谈，妙佳影院三城门店同步排片</p>
+        </div>
+        <span class="chip gold">正在热映</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>126 万+</b><span>妙佳社区注册影迷</span></div>
+      <div class="stat"><b>4,800 部</b><span>在库高清正版片源</span></div>
+      <div class="stat"><b>1,900 位</b><span>持续运营的原创创作者</span></div>
+    </div>
+
+    <div class="intro">
+      <h3>关于妙佳电影院</h3>
+      <p>
+        妙佳电影院是一家专注私人影院与特色放映空间的视频品牌与内容平台，主营业务覆盖门店观影、线上放映、原创影评与创作者孵化。
+        我们以「让每一次观影都有回声」为理念，把高清放映、专业选片与社区讨论整合进同一套内容生态，
+        为影迷提供值得信赖的观影决策参考，也为创作者提供稳定、多元的展示窗口。
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- S3 焦点内容：一幅重点大图 + 文字视频列表 -->
+<section id="focus">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>焦点内容 · 妙佳本周推荐</h2>
+      <p>由妙佳电影院编辑部与社区共创的精品内容，含焦点影片解读与观众口碑条目，所有条目均在妙佳平台高清上线。</p>
+    </div>
+
+    <div class="focus-grid">
+      <article class="focus-main">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'%3E%3Cdefs%3E%3ClinearGradient id='f1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231b2434'/%3E%3Cstop offset='1' stop-color='%23342711'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='450' fill='url(%23f1)'/%3E%3Cg fill='none' stroke='%23e8b64c' stroke-width='2.5' opacity='0.8'%3E%3Cpath d='M120 340 L400 130 L680 340'/%3E%3Cpath d='M180 340 L400 200 L620 340'/%3E%3C/g%3E%3Ccircle cx='400' cy='300' r='52' fill='%23e8b64c' opacity='0.82'/%3E%3Ccircle cx='400' cy='300' r='20' fill='%23121a24'/%3E%3Cg fill='%233c4660'%3E%3Crect x='60' y='370' width='680' height='6' rx='3'/%3E%3C/g%3E%3Cg fill='%23d8c184' opacity='0.7'%3E%3Crect x='330' y='400' width='140' height='5' rx='2.5'/%3E%3C/g%3E%3C/svg%3E" alt="冬日修复影展焦点影片银幕构图封面">
+        <div class="fx">
+          <div class="tagline">
+            <span class="chip gold">焦点推荐</span>
+            <span class="chip">修复影展</span>
+            <span class="chip teal">映后对谈</span>
+          </div>
+          <h3>旧时光的四道光：为什么妙佳要把四部老片重新修复上大银幕</h3>
+          <p>
+            从胶片颗粒到数字修复，妙佳电影院技术团队用 7 个月完成四部经典的 4K 修复与调色，
+            并邀请三位影评人在映后对谈中拆解光影细节。本条内容含修复前后对照片段与影厅实测感受。
+          </p>
+          <div class="meta">
+            <span>作者：妙佳编辑部</span>
+            <span>时长 18:42</span>
+            <span>播放 <b id="pv1">32,480</b></span>
+          </div>
+          <div class="actions">
+            <button class="act like" data-count="32480">♡ 点赞 <span>8,214</span></button>
+            <button class="act fav">☆ 收藏</button>
+            <button class="act" data-open="comment">💬 弹幕 386</button>
+            <button class="act copy" data-copy="旧时光的四道光">⧉ 复制链接</button>
+          </div>
+        </div>
+      </article>
+
+      <ul class="vlist">
+        <li>
+          <span class="idx">01</span>
+          <h4>深夜场观影指南：这家私人影院的座椅为什么值得写一篇</h4>
+          <p>三城门店实测，从银幕亮度、音响调校到空调风向，逐条记录深夜连看两场的真实体验。</p>
+          <div class="row">
+            <span class="chip">观影攻略</span>
+            <span>作者：林晚舟</span>
+            <span>播放 2.1 万</span>
+            <button class="act mini like" data-count="21000">♡ <span>1,204</span></button>
+            <button class="act mini fav">☆</button>
+          </div>
+        </li>
+        <li>
+          <span class="idx">02</span>
+          <h4>一场电影的音效到底差在哪：妙佳影厅声学改造记录</h4>
+          <p>从吸音棉位置到低音炮摆位，工程团队的改造手记，配合前后对比片段。</p>
+          <div class="row">
+            <span class="chip">创作幕后</span>
+            <span>作者：程一鸣</span>
+            <span>播放 1.7 万</span>
+            <button class="act mini like" data-count="17000">♡ <span>963</span></button>
+            <button class="act mini fav">☆</button>
+          </div>
+        </li>
+        <li>
+          <span class="idx">03</span>
+          <h4>影迷访谈：一年在妙佳看 138 场电影是什么感觉</h4>
+          <p>与三位资深会员聊了聊他们的观影习惯、票根收藏和那些被电影改变的夜晚。</p>
+          <div class="row">
+            <span class="chip teal">人物访谈</span>
+            <span>作者：苏禾</span>
+            <span>播放 1.4 万</span>
+            <button class="act mini like" data-count="14000">♡ <span>812</span></button>
+            <button class="act mini fav">☆</button>
+          </div>
+        </li>
+        <li>
+          <span class="idx">04</span>
+          <h4>妙佳电影院 12 月排片表：冬季影单与会员专属时段</h4>
+          <p>含 12 部新上片源、4 场映后活动与会员提前预约时段，可在线下载排片表。</p>
+          <div class="row">
+            <span class="chip">官方发布</span>
+            <span>作者：妙佳运营组</span>
+            <span>播放 3.6 万</span>
+            <button class="act mini like" data-count="36000">♡ <span>2,118</span></button>
+            <button class="act mini fav">☆</button>
+          </div>
+        </li>
+        <li>
+          <span class="idx">05</span>
+          <h4>把老片修成高清要花多少钱：一次修复成本拆解</h4>
+          <p>扫描、去噪、调色、音频重建的四个阶段与人力投入，附妙佳修复流水线示意图。</p>
+          <div class="row">
+            <span class="chip">知识科普</span>
+            <span>作者：程一鸣</span>
+            <span>播放 1.1 万</span>
+            <button class="act mini like" data-count="11000">♡ <span>624</span></button>
+            <button class="act mini fav">☆</button>
+          </div>
+        </li>
+        <li>
+          <span class="idx">06</span>
+          <h4>周末约会片单：适合两个人看的 8 部温暖电影</h4>
+          <p>按情绪强度分级排列，附每部的推荐影厅与最佳座位区间。</p>
+          <div class="row">
+            <span class="chip">生活方式</span>
+            <span>作者：林晚舟</span>
+            <span>播放 2.8 万</span>
+            <button class="act mini like" data-count="28000">♡ <span>1,690</span></button>
+            <button class="act mini fav">☆</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- S4 品牌故事 -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>品牌故事 · 妙佳电影院的十年</h2>
+      <p>从一间 46 座的小影厅，到覆盖三城的特色放映空间与线上内容平台，妙佳始终坚持一件事：把观影做成一件值得反复回味的事。</p>
+    </div>
+    <div class="rows">
+      <div class="srow">
+        <div class="stxt">
+          <h3>起点：<span>2016 年的 46 个座位</span></h3>
+          <p>妙佳电影院的第一家门店开在老城区一栋旧楼的二层，只有 46 个座位和一块 6 米宽的银幕。创始人把原本的仓库改成影厅，用二手放映机放完了第一个月的所有场次。</p>
+          <ul>
+            <li>2016 年首店开业，主打小众片与修复片放映</li>
+            <li>2018 年建立首个自有片源库，开始做内容存档</li>
+            <li>2020 年线上放映频道上线，社区雏形出现</li>
+          </ul>
+        </div>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Crect width='640' height='480' fill='%23151a23'/%3E%3Cg fill='%23273043'%3E%3Crect x='60' y='120' width='520' height='240' rx='10'/%3E%3C/g%3E%3Cg fill='%23e8b64c' opacity='0.85'%3E%3Crect x='90' y='150' width='460' height='180' rx='6'/%3E%3C/g%3E%3Cg fill='%23151a23'%3E%3Ccircle cx='320' cy='240' r='40'/%3E%3C/g%3E%3Cg fill='%232f3a50'%3E%3Crect x='100' y='400' width='440' height='14' rx='7'/%3E%3C/g%3E%3Cg fill='%235b4a22'%3E%3Crect x='100' y='380' width='440' height='10' rx='5'/%3E%3C/g%3E%3C/svg%3E" alt="妙佳电影院首店旧仓库改建的 46 座小影厅示意">
+      </div>
+      <div class="srow">
+        <div class="stxt">
+          <h3>成长：<span>把选片变成一种专业能力</span></h3>
+          <p>2019 年起，妙佳组建了独立的选片小组，成员包含影评人、放映技术员与普通影迷。每周的选片会要看完至少 12 部候选影片，再从叙事、影像、声音三个维度打分，最终形成对外的精品内容清单。</p>
+          <ul>
+            <li>建立「三维选片评分表」，所有上线片源可溯源</li>
+            <li>与 40 余家版权方合作，坚持正版高清</li>
+            <li>每年举办 6 场影迷投票，决定重映片单</li>
+          </ul>
+        </div>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Crect width='640' height='480' fill='%23101b24'/%3E%3Cg stroke='%232a4a52' stroke-width='2' fill='none'%3E%3Cpath d='M80 380 L180 200 L300 300 L400 150 L560 360'/%3E%3C/g%3E%3Cg fill='%235ad1c0'%3E%3Ccircle cx='180' cy='200' r='9'/%3E%3Ccircle cx='300' cy='300' r='9'/%3E%3Ccircle cx='400' cy='150' r='9'/%3E%3C/g%3E%3Cg fill='%23314a55'%3E%3Crect x='80' y='400' width='480' height='8' rx='4'/%3E%3C/g%3E%3Cg fill='%23d8e6e3' opacity='0.5'%3E%3Crect x='80' y='80' width='160' height='10' rx='5'/%3E%3Crect x='80' y='104' width='100' height='8' rx='4'/%3E%3C/g%3E%3C/svg%3E" alt="妙佳电影院选片评分曲线与候选影片维度图">
+      </div>
+      <div class="srow">
+        <div class="stxt">
+          <h3>现在：<span>一个持续运营的内容社区</span></h3>
+          <p>今天的妙佳电影院已不只是一个放映空间。线上频道每周更新原创影评、幕后记录与观影攻略，社区里 1,900 位创作者持续投稿，形成了从「看什么」到「怎么看」的完整讨论链条。</p>
+          <ul>
+            <li>三城 6 家门店，年放映场次超过 9,000 场</li>
+            <li>原创内容年更新 1,200 条，全部高清正版</li>
+            <li>每季度举办创作挑战赛，优秀作品进入首页推荐</li>
+          </ul>
+        </div>
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'%3E%3Crect width='640' height='480' fill='%231b1720'/%3E%3Cg fill='none' stroke='%237d5f2a' stroke-width='2'%3E%3Ccircle cx='320' cy='240' r='150'/%3E%3Ccircle cx='320' cy='240' r='100'/%3E%3Ccircle cx='320' cy='240' r='50'/%3E%3C/g%3E%3Cg fill='%23e8b64c'%3E%3Crect x='300' y='120' width='40' height='240' rx='6' opacity='0.55'/%3E%3Crect x='120' y='220' width='400' height='40' rx='6' opacity='0.35'/%3E%3C/g%3E%3Cg fill='%23c9a468'%3E%3Ccircle cx='320' cy='240' r='18'/%3E%3C/g%3E%3Cg fill='%23433a2c'%3E%3Crect x='70' y='400' width='500' height='6' rx='3'/%3E%3C/g%3E%3C/svg%3E" alt="妙佳电影院内容社区环形结构示意，中心为影迷讨论节点">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 关键词深度解析（800 字以上，分 4 个 H3） -->
+<section class="deep" id="deep">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>观影解析 · 妙佳电影院的品牌逻辑</h2>
+      <p>我们如何理解一家视频品牌在今天的价值？以下从空间、内容、社区与品质四个角度展开，全部来自妙佳的内部实践与对外观察。</p>
+    </div>
+    <div class="cols">
+      <article>
+        <h3>一、空间：私人影院为什么需要被认真设计</h3>
+        <p>走进妙佳电影院的影厅，最先注意到的往往不是银幕，而是脚下地毯的厚度与座位的倾角。私人影院的体验本质上由一系列细节决定：银幕与第一排观众的距离、音响的延时校准、空调出风口的朝向，甚至椅背在 110 分钟里是否会让人的颈椎发酸。妙佳在设计门店时采用统一的「观影舒适度清单」，把 27 项参数逐条确认，其中 9 项与视觉相关、11 项与听觉相关、7 项与体感相关。</p>
+        <p>以音响为例，同一套设备在不同房间里的表现可能相差巨大。妙佳的技术团队会在每个影厅完成声学测量后再做摆位微调，把低频驻波控制在可接受区间。这些工作观众未必看得见，但会直接体现在「这部电影是不是看得进去」上。一个合格的私人影院，应该让人忘记自己在消费场所，只记得故事本身。</p>
+      </article>
+      <article>
+        <h3>二、内容：选片与原创影评构成的双层结构</h3>
+        <p>妙佳电影院的内容体系分为两层：底层是片源，上层是解读。片源层面，我们坚持正版高清，与版权方建立长期合作，确保上线片目可追溯；解读层面，原创影评与观影攻略是社区最活跃的部分。每周的焦点内容既包含编辑部撰写的深度评论，也包含创作者从个人视角出发的短评与视频记录。</p>
+        <p>双层结构的好处是让观众既能获得「值得看什么」的决策信息，也能获得「看完之后可以和谁讨论」的社区归属。妙佳的内容团队会对每篇投稿做事实核查与版权确认，避免出现剧透过度或未经授权的片段。我们相信，专业不是提高门槛，而是降低观众的选择成本。</p>
+      </article>
+      <article>
+        <h3>三、社区：从观众到创作者的成长路径</h3>
+        <p>一个视频品牌能否持续运营，关键在于它是否给用户留下成长的台阶。妙佳把社区角色分为观众、活跃影迷、投稿创作者与签约创作者四层，每层都有对应的权益与任务：观众可以参与片单投票，活跃影迷可以申请观影会名额，投稿创作者的作品有机会进入首页推荐，签约创作者则能获得拍摄支持与分成。</p>
+        <p>每季度的创作挑战赛是这条路径上最重要的节点。过去一年，我们收到超过 2,300 份投稿，其中 18% 来自第一次尝试拍摄的普通会员。这些作品未必成熟，但真实、有细节、带着观看者自己的生活经验，恰恰是社区最需要的营养。妙佳会为入选作者提供后期支持，也会把他们的作品整理成专题，让更多人看到。</p>
+      </article>
+      <article>
+        <h3>四、品质：值得信赖是一种长期资产</h3>
+        <p>对于一家影院而言，口碑不是营销数据，而是观众愿意把周末交给你的理由。妙佳在品质管理上做了三件事：片源上线前的内容分级与清晰度抽检、门店每周的放映设备巡检、以及对外开放的用户反馈通道。任何一条反馈都会在 48 小时内得到回应，涉及放映故障的会优先处理并补偿。</p>
+        <p>我们也把品质要求延伸到内容端。所有原创影评在发布前会经过编辑校对，避免事实错误；涉及合作推广的内容会明确标注；对未成年人可观看的片单单独建立索引。这些规定看起来琐碎，但它们共同构成了一个品牌最基础的信任。妙佳愿意在这条路上慢一点、稳一点，把每一次观影做成一次值得回忆的陪伴。</p>
+      </article>
+    </div>
+    <div class="note">
+      以上四部分构成妙佳电影院对自身业务的基本判断：空间决定体验下限，内容决定体验上限，社区决定体验能否延续，品质决定品牌能否被长期信赖。四者互相支撑，缺一不可。
+    </div>
+  </div>
+</section>
+
+<!-- S5 作者矩阵：单行作者名录 -->
+<section id="authors">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>创作者矩阵 · 妙佳社区的稳定输出</h2>
+      <p>妙佳电影院的社区里，这些创作者长期贡献着高质量内容。他们的作品涵盖影评、幕后记录、观影攻略与行业观察，是平台内容生态的中坚力量。</p>
+    </div>
+    <div class="authors">
+      <article class="author">
+        <div class="top">
+          <span class="avatar" style="background:linear-gradient(135deg,#f3d489,#c99a34)">林</span>
+          <div><b>林晚舟</b><span>妙佳签约创作者</span></div>
+        </div>
+        <div class="field">擅长：观影攻略 / 生活方式</div>
+        <p>写了六年观影笔记，喜欢把选座、排片和周边小店连成一条路线。她相信一场电影的好，从出门那一刻就开始了。目前正在整理三城影院的座位实测表。</p>
+        <div class="nums"><span>作品 <b>146</b></span><span>粉丝 <b>12.8 万</b></span></div>
+        <button class="more" data-open="author" data-name="林晚舟" data-field="观影攻略 / 生活方式" data-work="146" data-fans="12.8 万">查看档案 →</button>
+      </article>
+      <article class="author">
+        <div class="top">
+          <span class="avatar" style="background:linear-gradient(135deg,#8ee4d7,#2f9d8d)">程</span>
+          <div><b>程一鸣</b><span>放映技术顾问</span></div>
+        </div>
+        <div class="field">擅长：创作幕后 / 技术科普</div>
+        <p>做了十一年放映技术员，负责过三十多个影厅的声学改造。他习惯用示波器解释声音，也愿意用大白话讲清楚一台放映机为什么会偏色。视频以流程图和实测片段为主。</p>
+        <div class="nums"><span>作品 <b>98</b></span><span>粉丝 <b>8.4 万</b></span></div>
+        <button class="more" data-open="author" data-name="程一鸣" data-field="创作幕后 / 技术科普" data-work="98" data-fans="8.4 万">查看档案 →</button>
+      </article>
+      <article class="author">
+        <div class="top">
+          <span class="avatar" style="background:linear-gradient(135deg,#f0a8b8,#c05470)">苏</span>
+          <div><b>苏禾</b><span>人物访谈作者</span></div>
+        </div>
+        <div class="field">擅长：人物访谈 / 情感故事</div>
+        <p>前杂志编辑，现专注人与电影之间的关系。她喜欢在散场后留下十分钟，听陌生观众讲他们为什么来看这场电影。访谈通常不剪辑，保留那些停顿与迟疑。</p>
+        <div class="nums"><span>作品 <b>72</b></span><span>粉丝 <b>6.1 万</b></span></div>
+        <button class="more" data-open="author" data-name="苏禾" data-field="人物访谈 / 情感故事" data-work="72" data-fans="6.1 万">查看档案 →</button>
+      </article>
+      <article class="author">
+        <div class="top">
+          <span class="avatar" style="background:linear-gradient(135deg,#a9c0f0,#4b6db3)">顾</span>
+          <div><b>顾长夜</b><span>影评作者</span></div>
+        </div>
+        <div class="field">擅长：深度测评 / 行业观察</div>
+        <p>影评写作九年，偏爱类型片与修复电影。他认为影评不该替观众下结论，而应该把镜头语言拆开给人看。每篇评论都附时间码，方便对照观看。最近在做冬季修复影展的系列拆解。</p>
+        <div class="nums"><span>作品 <b>210</b></span><span>粉丝 <b>15.2 万</b></span></div>
+        <button class="more" data-open="author" data-name="顾长夜" data-field="深度测评 / 行业观察" data-work="210" data-fans="15.2 万">查看档案 →</button>
+      </article>
+      <article class="author">
+        <div class="top">
+          <span class="avatar" style="background:linear-gradient(135deg,#d9cfae,#8c7a4d)">妙</span>
+          <div><b>妙佳编辑部</b><span>官方账号</span></div>
+        </div>
+        <div class="field">擅长：官方发布 / 品牌故事</div>
+        <p>妙佳电影院的官方内容账号，负责排片公告、活动报名、修复项目记录与品牌动态。所有官方信息以此账号发布为准，欢迎大家监督与反馈。每周三更新一篇幕后手记。</p>
+        <div class="nums"><span>作品 <b>326</b></span><span>粉丝 <b>28.6 万</b></span></div>
+        <button class="more" data-open="author" data-name="妙佳编辑部" data-field="官方发布 / 品牌故事" data-work="326" data-fans="28.6 万">查看档案 →</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- S6 图文索引：错落网格 -->
+<section id="index">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>图文索引 · 妙佳精品内容归档</h2>
+      <p>从片单到攻略，从访谈到手记，妙佳电影院的精品内容按主题归档，方便你按兴趣检索与回看。</p>
+    </div>
+    <div class="index-grid">
+      <article class="ix wide">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 400'%3E%3Crect width='700' height='400' fill='%23141c28'/%3E%3Cg fill='%23233a4a'%3E%3Crect x='40' y='60' width='280' height='150' rx='8'/%3E%3Crect x='360' y='60' width='300' height='70' rx='8'/%3E%3Crect x='360' y='146' width='300' height='64' rx='8'/%3E%3C/g%3E%3Cg fill='%235ad1c0' opacity='0.8'%3E%3Crect x='40' y='240' width='620' height='6' rx='3'/%3E%3C/g%3E%3Cg fill='%23485a6c'%3E%3Crect x='40' y='270' width='180' height='8' rx='4'/%3E%3Crect x='40' y='296' width='120' height='8' rx='4'/%3E%3C/g%3E%3Cg fill='%23e8b64c' opacity='0.75'%3E%3Ccircle cx='620' cy='270' r='26'/%3E%3C/g%3E%3C/svg%3E" alt="妙佳冬季影单与排片查询图文索引封面">
+        <div class="bd">
+          <div class="tagline"><span class="chip gold">重点索引</span><span class="chip">冬季影单</span></div>
+          <h3>冬季影单与排片查询指南：一份放在手边的妙佳观影日历</h3>
+          <p>整合 12 月三城门店排片、会员专属时段、映后活动与交通提示。所有片目均标注时长、分级与推荐座位区间，适合直接截图保存。</p>
+          <div class="foot"><span>妙佳编辑部</span><span>更新于 2026-11-28</span></div>
+        </div>
+      </article>
+      <article class="ix">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%23201a13'/%3E%3Cg fill='%23e8b64c' opacity='0.5'%3E%3Ccircle cx='240' cy='140' r='70'/%3E%3C/g%3E%3Cg fill='%23372c18'%3E%3Crect x='100' y='230' width='280' height='10' rx='5'/%3E%3C/g%3E%3Cg fill='%23f2e0b4' opacity='0.85'%3E%3Crect x='190' y='60' width='100' height='8' rx='4'/%3E%3C/g%3E%3Cg stroke='%23473519' stroke-width='2' fill='none'%3E%3Cpath d='M60 250 H420'/%3E%3C/g%3E%3C/svg%3E" alt="妙佳夜间放映场次与座椅舒适度图文索引封面">
+        <div class="bd">
+          <h3>夜间场次实测：几点进场，坐哪一排更合适</h3>
+          <p>四家门店的深夜场次对比，含座椅舒适度、散场交通与宵夜推荐。</p>
+          <div class="foot"><span>林晚舟</span><span>播放 2.1 万</span></div>
+        </div>
+      </article>
+      <article class="ix">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%23102224'/%3E%3Cg stroke='%232f6a66' stroke-width='2' fill='none'%3E%3Crect x='80' y='70' width='320' height='160' rx='10'/%3E%3C/g%3E%3Cg fill='%235ad1c0' opacity='0.85'%3E%3Crect x='110' y='100' width='60' height='100' rx='4'/%3E%3Crect x='186' y='130' width='60' height='70' rx='4'/%3E%3Crect x='262' y='90' width='60' height='110' rx='4'/%3E%3C/g%3E%3Cg fill='%23335a57'%3E%3Crect x='110' y='250' width='260' height='8' rx='4'/%3E%3C/g%3E%3C/svg%3E" alt="妙佳修复项目数据对照图文索引封面">
+        <div class="bd">
+          <h3>修复前后数据对照：清晰度提升到底有多少</h3>
+          <p>用四组指标说明 4K 修复的实际变化，含技术团队手记。</p>
+          <div class="foot"><span>程一鸣</span><span>播放 1.1 万</span></div>
+        </div>
+      </article>
+      <article class="ix">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%23201d2c'/%3E%3Cg fill='%235c5378'%3E%3Ccircle cx='150' cy='120' r='46'/%3E%3Ccircle cx='300' cy='150' r='34'/%3E%3C/g%3E%3Cg fill='%23b7a9e0' opacity='0.9'%3E%3Crect x='90' y='210' width='300' height='8' rx='4'/%3E%3Crect x='90' y='234' width='200' height='8' rx='4'/%3E%3C/g%3E%3Cg stroke='%23423a5c' stroke-width='2' fill='none'%3E%3Cpath d='M60 270 H420'/%3E%3C/g%3E%3C/svg%3E" alt="妙佳影迷访谈录系列图文索引封面">
+        <div class="bd">
+          <h3>影迷访谈录：那些一个人来看电影的人</h3>
+          <p>三段不剪辑的访谈，关于独自观影的理由、习惯和一点小固执。</p>
+          <div class="foot"><span>苏禾</span><span>播放 1.6 万</span></div>
+        </div>
+      </article>
+      <article class="ix">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Crect width='480' height='300' fill='%231a2318'/%3E%3Cg fill='%233d5b34'%3E%3Crect x='70' y='90' width='150' height='120' rx='8'/%3E%3Crect x='250' y='110' width='160' height='100' rx='8'/%3E%3C/g%3E%3Cg fill='%239cc98a' opacity='0.85'%3E%3Crect x='70' y='230' width='340' height='6' rx='3'/%3E%3C/g%3E%3Cg fill='%23557a48'%3E%3Ccircle cx='380' cy='70' r='22'/%3E%3C/g%3E%3C/svg%3E" alt="妙佳三城门店一览与交通指引图文索引封面">
+        <div class="bd">
+          <h3>三城六店一览：怎么去、停车在哪、几点散场</h3>
+          <p>门店位置、交通方式、周边餐饮与散场时段提示一次说清。</p>
+          <div class="foot"><span>妙佳运营组</span><span>播放 3.6 万</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- M14 数据榜单 -->
+<section id="board">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>口碑榜单 · 妙佳影迷的选择</h2>
+      <p>以下榜单由妙佳社区真实观影数据与投稿互动综合生成，每周一更新，反映近期最受关注的精品内容与创作者。</p>
+    </div>
+    <div class="board">
+      <div class="bcard">
+        <h3><em>热</em>本周热度榜</h3>
+        <ul class="rank">
+          <li><span class="n">1</span><span class="t">旧时光的四道光：修复影展首映记录</span><span class="v">96.4</span></li>
+          <li><span class="n">2</span><span class="t">12 月排片表与会员专属时段</span><span class="v">93.1</span></li>
+          <li><span class="n">3</span><span class="t">周末约会片单：8 部温暖电影</span><span class="v">89.7</span></li>
+          <li><span class="n">4</span><span class="t">深夜场观影指南：座椅与音响实测</span><span class="v">86.2</span></li>
+          <li><span class="n">5</span><span class="t">一年看 138 场电影是什么感觉</span><span class="v">82.5</span></li>
+        </ul>
+      </div>
+      <div class="bcard">
+        <h3><em>新</em>新人创作者榜</h3>
+        <ul class="rank">
+          <li><span class="n">1</span><span class="t">南栀 · 观影手账</span><span class="v">+2,180</span></li>
+          <li><span class="n">2</span><span class="t">旧巷放映员</span><span class="v">+1,940</span></li>
+          <li><span class="n">3</span><span class="t">小满的片单</span><span class="v">+1,615</span></li>
+          <li><span class="n">4</span><span class="t">第七排靠窗</span><span class="v">+1,320</span></li>
+          <li><span class="n">5</span><span class="t">胶片处理中</span><span class="v">+1,088</span></li>
+        </ul>
+      </div>
+      <div class="bcard">
+        <h3><em>赞</em>口碑好评榜</h3>
+        <ul class="rank">
+          <li><span class="n">1</span><span class="t">影厅声学改造记录</span><span class="v">9.7 分</span></li>
+          <li><span class="n">2</span><span class="t">修复项目幕后全纪录</span><span class="v">9.6 分</span></li>
+          <li><span class="n">3</span><span class="t">影迷访谈录第三期</span><span class="v">9.5 分</span></li>
+          <li><span class="n">4</span><span class="t">三城门店交通指引</span><span class="v">9.3 分</span></li>
+          <li><span class="n">5</span><span class="t">冬季影单查询指南</span><span class="v">9.2 分</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- M8 用户评价：引用摘录 -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>用户评价 · 来自妙佳影迷的真实反馈</h2>
+      <p>我们整理了一部分影迷的公开评论，语气、长度和关注点各不相同，也包含一些建设性的意见。妙佳会认真读完每一条。</p>
+    </div>
+    <div class="quotes">
+      <div class="quote">
+        <p>第一次来是朋友拉着看修复片，结果自己被座椅和音响圈粉。散场后工作人员还递了一杯温水，这种细节很难得。</p>
+        <div class="who"><span class="dot" style="background:#f3d489">周</span>周屿 · 会员 2 年</div>
+      </div>
+      <div class="quote">
+        <p>内容做得确实专业，影评里标时间码这一点很加分。不过希望排片表能再提前两天公布，方便安排周末。</p>
+        <div class="who"><span class="dot" style="background:#8ee4d7">陈</span>陈默 · 社区创作者</div>
+      </div>
+      <div class="quote">
+        <p>带孩子来看过两场亲子场，音量调得比较温和，工作人员也会提醒观影礼仪。作为家长觉得安心，会再来。</p>
+        <div class="who"><span class="dot" style="background:#f0a8b8">李</span>李女士 · 亲子场观众</div>
+      </div>
+      <div class="quote">
+        <p>投稿过一次幕后记录，编辑给了很具体的修改建议，不是那种敷衍的模板回复。后来片子上了首页，挺受鼓舞。</p>
+        <div class="who"><span class="dot" style="background:#a9c0f0">方</span>方行 · 投稿作者</div>
+      </div>
+      <div class="quote">
+        <p>深夜场次结束后地铁已经停了，如果能和附近停车场谈个折扣会更友好。内容我很喜欢，就是交通这点想吐槽一下。</p>
+        <div class="who"><span class="dot" style="background:#d9cfae">吴</span>吴一凡 · 深夜场常客</div>
+      </div>
+      <div class="quote">
+        <p>在妙佳看完《旧时光的四道光》后去翻了影评，发现有人把镜头里的光比都拆出来了，忽然觉得票价很值。</p>
+        <div class="who"><span class="dot" style="background:#c9a468">许</span>许知遥 · 影迷</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S7 辅助区：FAQ + 企业动态 + 合作 -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>常见问题 · 妙佳服务说明</h2>
+      <p>关于购票、会员、投稿与版权，这里汇总了影迷最常问的八个问题。若仍未解决，可通过页面底部的联系方式与我们沟通。</p>
+    </div>
+    <div class="aux">
+      <div>
+        <details open>
+          <summary>妙佳电影院的放映片源是正版吗？</summary>
+          <p>是。妙佳与 40 余家版权方建立长期合作，所有上线片源均可溯源，严禁盗录与二次传播。如发现疑似侵权内容，欢迎通过反馈通道举报。</p>
+        </details>
+        <details>
+          <summary>如何预约私人影厅？可以包场吗？</summary>
+          <p>可在门店前台或线上放映频道预约，支持单人场、双人场与包场。包场需提前 3 天提交需求，节假日建议提前一周。会员享有专属预约时段。</p>
+        </details>
+        <details>
+          <summary>会员有哪些权益？</summary>
+          <p>会员可享受优先预约、专属折扣、每月一场会员专场，以及投稿作品的优先审核。连续在册满一年的会员还会收到年度观影报告。</p>
+        </details>
+        <details>
+          <summary>我想投稿影评或幕后视频，怎么参与？</summary>
+          <p>点击页面上的「投稿 / 报名」按钮提交作品信息，编辑部会在 5 个工作日内回复。作品需为原创，涉及影片片段请控制在合理引用范围内。</p>
+        </details>
+        <details>
+          <summary>修复影展的片单多久更新一次？</summary>
+          <p>修复影展按季度更新，每季 4 部左右，配合映后对谈与影评专题。具体片单会在官方账号与公告条同步发布，会员可参与下季度片单投票。</p>
+        </details>
+        <details>
+          <summary>门店可以拍照或录像吗？</summary>
+          <p>影厅内严禁拍摄银幕画面。公共区域可以拍照，但请避免影响其他观众。活动记录拍摄需提前向门店申请，由工作人员安排机位。</p>
+        </details>
+        <details>
+          <summary>小朋友可以观看哪些场次？</summary>
+          <p>妙佳设有亲子场与儿童友好片单，音量与亮度经过单独调校。购票页会标注适龄提示，建议家长提前查看片目说明。</p>
+        </details>
+        <details>
+          <summary>如果遇到放映故障怎么办？</summary>
+          <p>请立即联系现场工作人员。若故障导致影片中断超过 15 分钟，妙佳将安排补场或退票，并赠送下次观影的饮品券。反馈会在 48 小时内闭环。</p>
+        </details>
+      </div>
+
+      <div>
+        <h3 style="font-size:16px;margin-bottom:12px;color:#eef2f9" id="news">企业动态</h3>
+        <ul class="news">
+          <li>
+            <time>2026-11-28</time>
+            <b>冬季影单企划上线，新增 12 部高清修复片源</b>
+            <p>三城门店同步排片，会员可提前 48 小时预约，映后对谈场次已开放报名。</p>
+          </li>
+          <li>
+            <time>2026-11-16</time>
+            <b>妙佳第三影厅完成声学改造并通过验收</b>
+            <p>低频驻波与混响时间均达到设计目标，改造手记已发布在创作幕后频道。</p>
+          </li>
+          <li>
+            <time>2026-11-02</time>
+            <b>第四季度创作挑战赛启动，主题为「我的一次观影」</b>
+            <p>面向全体会员征集原创短片与影评，优秀作品将进入首页推荐并获得拍摄支持。</p>
+          </li>
+          <li>
+            <time>2026-10-21</time>
+            <b>妙佳与三家独立书店达成内容合作</b>
+            <p>联合推出「读与看」主题片单，在书店与影厅同步展示，首批合作书目已上架。</p>
+          </li>
+        </ul>
+        <div class="partners">
+          <span>光影版权联盟</span>
+          <span>城市放映计划</span>
+          <span>南岸独立书店</span>
+          <span>声学实验室</span>
+          <span>青年影像基金</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA 投稿入口 -->
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2>把你的观影故事，放进妙佳的内容生态</h2>
+        <p>无论是一篇影评、一段幕后记录，还是一份私人片单，妙佳都欢迎你上传。我们提供高清放映支持、专业校对与社区曝光，让原创被更多人看见。</p>
+      </div>
+      <div class="btns">
+        <button class="btn btn-acc" data-open="submit">立即投稿 / 报名</button>
+        <button class="btn btn-ghost" data-open="comment">留下你的评价</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S8 页脚 -->
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top">
+          <span class="mark">妙</span>
+          <span>妙佳电影院<small>MIAOJIA CINEMA</small></span>
+        </a>
+        <p>妙佳电影院官方网站 · 版权所有<br>以高清放映、原创影评与创作者社区为核心，持续运营的视频品牌与特色观影空间。</p>
+      </div>
+      <div class="fcol">
+        <h4>内容频道</h4>
+        <ul>
+          <li><a href="#focus">焦点内容</a></li>
+          <li><a href="#index">图文索引</a></li>
+          <li><a href="#deep">观影解析</a></li>
+          <li><a href="#board">口碑榜单</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>关于妙佳</h4>
+        <ul>
+          <li><a href="#story">品牌故事</a></li>
+          <li><a href="#authors">创作者矩阵</a></li>
+          <li><a href="#news">企业动态</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>联系我们</h4>
+        <ul>
+          <li><a href="#faq">合作与投稿</a></li>
+          <li><a href="#reviews">用户反馈</a></li>
+          <li><a href="#top" class="copy" data-copy="妙佳电影院官方网站">复制官网链接</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>妙佳电影院官方网站 | 版权所有 | 持续运营中</span>
+      <span>备案号：备 2026-1108 号 · 内容均经版权核查 · 用户至上，值得信赖</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 弹层 -->
+<div class="modal" id="modal">
+  <div class="box">
+    <h3 id="mTitle">提示</h3>
+    <p id="mDesc"></p>
+    <div id="mBody"></div>
+    <div class="row">
+      <button class="btn btn-ghost" data-close="1">取消</button>
+      <button class="btn btn-acc" id="mConfirm">确认提交</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 1900);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){ nav.classList.toggle('open'); });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ nav.classList.remove('open'); }
+  });
+
+  /* 搜索反馈 */
+  var sInput = document.getElementById('searchInput');
+  var sTip = document.getElementById('searchTip');
+  var sBtn = document.getElementById('searchBtn');
+  var searchData = ['冬季修复影展','深夜场观影指南','排片表','影厅声学改造','影迷访谈录','周末约会片单','修复成本拆解','亲子场说明'];
+  function doSearch(){
+    var k = sInput.value.trim();
+    if(!k){
+      sTip.textContent = '试试搜索「修复影展」「排片表」或「深夜场」';
+      sTip.classList.add('on');
+      return;
+    }
+    var hit = searchData.filter(function(t){ return t.indexOf(k) > -1 || k.indexOf(t) > -1; });
+    sTip.textContent = hit.length
+      ? ('找到 ' + hit.length + ' 条相关内容：' + hit.join('、'))
+      : ('暂未找到「' + k + '」的直接结果，已为你推荐本周关注度最高的内容');
+    sTip.classList.add('on');
+  }
+  sBtn.addEventListener('click', doSearch);
+  sInput.addEventListener('keydown', function(e){ if(e.key === 'Enter') doSearch(); });
+  sInput.addEventListener('input', function(){ if(!sInput.value.trim()) sTip.classList.remove('on'); });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.search')) sTip.classList.remove('on');
+  });
+
+  /* 点赞 +1/-1 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.dataset.count || '0', 10);
+      var active = btn.classList.toggle('on');
+      var now = base + (active ? 1 : 0);
+      if(!active) now = base;
+      var shown = btn.dataset.shown ? parseInt(btn.dataset.shown, 10) : null;
+      var cur = shown === null ? base : shown;
+      var next = active ? cur + 1 : Math.max(0, cur - 1);
+      btn.dataset.shown = next;
+      if(span){
+        var txt = span.textContent.replace(/[^0-9]/g,'');
+        var curNum = parseInt(txt || '0', 10);
+        span.textContent = active ? (curNum + 1) : Math.max(0, curNum - 1);
+      }
+      toast(active ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  /* 收藏切换 */
+  document.querySelectorAll('.act.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      var t = btn.textContent.replace('☆','').replace('★','').replace('收藏','').trim();
+      btn.innerHTML = (on ? '★ 已收藏' : '☆ 收藏');
+      toast(on ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('已复制：' + text); },
+        function(){ fallbackCopy(text); });
+    } else { fallbackCopy(text); }
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('已复制：' + text); }
+    catch(e){ toast('复制失败，请手动选择文本'); }
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.copy').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      copyText(el.dataset.copy || el.textContent.trim());
+    });
+  });
+
+  /* 弹层：投稿 / 评论 / 作者档案 */
+  var modal = document.getElementById('modal');
+  var mTitle = document.getElementById('mTitle');
+  var mDesc = document.getElementById('mDesc');
+  var mBody = document.getElementById('mBody');
+  var mConfirm = document.getElementById('mConfirm');
+
+  function openModal(type, opts){
+    opts = opts || {};
+    mBody.innerHTML = '';
+    mConfirm.textContent = '确认提交';
+    if(type === 'submit'){
+      mTitle.textContent = '投稿 / 报名';
+      mDesc.textContent = '填写作品或活动信息，妙佳编辑部会在 5 个工作日内回复。请确保内容为原创。';
+      mBody.innerHTML =
+        '<input type="text" id="fName" placeholder="你的昵称">' +
+        '<input type="text" id="fTitle" placeholder="作品标题 / 报名活动">' +
+        '<textarea id="fDesc" rows="4" placeholder="一句话介绍内容或想参与的活动"></textarea>';
+      mConfirm.onclick = function(){
+        var n = document.getElementById('fName').value.trim();
+        var t = document.getElementById('fTitle').value.trim();
+        if(!n || !t){ toast('请填写昵称与标题'); return; }
+        closeModal();
+        toast('提交成功，编辑部将尽快与你联系');
+      };
+    } else if(type === 'comment'){
+      mTitle.textContent = '留下你的评价';
+      mDesc.textContent = '你的反馈会进入妙佳的内容改进清单，涉及放映问题的会优先处理。';
+      mBody.innerHTML = '<textarea id="fC" rows="4" placeholder="说说这次观影的感受或建议"></textarea>';
+      mConfirm.onclick = function(){
+        var v = document.getElementById('fC').value.trim();
+        if(!v){ toast('请先写点内容'); return; }
+        closeModal();
+        toast('评价已收到，感谢你的反馈');
+      };
+    } else if(type === 'author'){
+      mTitle.textContent = opts.name || '创作者档案';
+      mDesc.textContent = '妙佳社区创作者 · 官方认证';
+      mBody.innerHTML =
+        '<p style="margin-bottom:6px">擅长领域：' + (opts.field || '—') + '</p>' +
+        '<p style="margin-bottom:6px">作品数：' + (opts.work || '—') + ' · 粉丝：' + (opts.fans || '—') + '</p>' +
+        '<p>长期在妙佳电影院发布原创内容，作品经过编辑部校对与版权核查。点击下方按钮可关注该创作者的最新动态。</p>';
+      mConfirm.textContent = '关注创作者';
+      mConfirm.onclick = function(){ closeModal(); toast('已关注 ' + (opts.name || '创作者')); };
+    }
+    modal.classList.add('on');
+  }
+  function closeModal(){ modal.classList.remove('on'); }
+
+  document.querySelectorAll('[data-open]').forEach(function(el){
+    el.addEventListener('click', function(){
+      var t = el.dataset.open;
+      if(t === 'author'){
+        openModal('author', {
+          name: el.dataset.name,
+          field: el.dataset.field,
+          work: el.dataset.work,
+          fans: el.dataset.fans
+        });
+      } else {
+        openModal(t);
+      }
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function(el){
+    el.addEventListener('click', closeModal);
+  });
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('on'); } else { toTop.classList.remove('on'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+</body>
+          </html>
